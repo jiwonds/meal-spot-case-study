@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>웹 지역 리스트와 지도</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/hds/tokens.css">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="web">
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+<header class="wtop">
+<p class="wname">모임 식당 정하기</p>
+<span class="wav"><span class="av">지</span>지우 (주최자)</span>
+</header>
+<div class="wmain">
+<aside class="panel">
+<div class="cond"><b>12월 4일(금) 19:00 · 5명</b><span>주차 가능 · 조용한 분위기 · 1인 3만원 이하 · 갑각류 알레르기</span></div>
+<div class="pscroll">
+<div class="hd" style="padding-top: 4px">
+<h1 class="h1" style="font-size: 20px">5명이 만나기 좋은 지역이에요</h1>
+<p class="p">가장 오래 걸리는 사람의 이동 시간이 가장 짧은 곳이에요.</p>
+</div>
+<div class="card" style="gap: 2px; padding: 14px">
+<div class="row g8"><span class="h2">강남·역삼</span><span class="badge">추천</span></div>
+<div class="ac-main"><span class="ac-num" style="font-size: 22px">최대 42분</span><span class="ac-sub">평균 26분 · 식당 <b style="color: var(--hds-fg-strong)">14곳</b></span></div>
+</div>
+</div>
+<footer class="cta">
+<a class="btn md block pri" href="W07-list.dc.html">식당 14곳 보기</a>
+</footer>
+</aside>
+<div class="map wmap">
+<svg class="bg" viewBox="0 0 1020 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="1020" height="840" fill="#e9edf1"/>
+<path d="M-20 380C160 300 300 420 520 370S860 260 1040 320" stroke="#cfe1f2" stroke-width="46" fill="none"/>
+<g fill="#dbe9d8"><rect x="60" y="80" width="150" height="110" rx="14"/><rect x="600" y="620" width="130" height="150" rx="14"/><rect x="880" y="60" width="110" height="140" rx="14"/></g>
+<g stroke="#ffffff" fill="none" stroke-linecap="round"><path d="M-10 200H1030M-10 520H1030M-10 700H1030M250 -10V850M500 -10V850M760 -10V850" stroke-width="12"/><path d="M-10 110H1030M-10 610H1030M120 -10V850M380 -10V850M630 -10V850M900 -10V850" stroke-width="5"/></g>
+</svg>
+<span class="me" style="left: 15.5%; top: 37%" aria-label="지우 출발 위치, 합정역">지</span>
+<span class="me" style="left: 69%; top: 9%" aria-label="하준 출발 위치, 노원역">하</span>
+<span class="me" style="left: 86%; top: 49%" aria-label="서연 출발 위치, 잠실역">서</span>
+<span class="me" style="left: 33%; top: 73%" aria-label="유나 출발 위치, 사당역">유</span>
+<span class="me" style="left: 79%; top: 91%" aria-label="민호 출발 위치, 판교역">민</span>
+<span class="area on" style="left: 55%; top: 58%">강남·역삼</span>
+<div class="legend" style="left: 16px; bottom: 16px">
+<span class="row g6"><span class="dot" style="background: var(--hds-orange-700)"></span>참여자 출발 위치 (역이나 동까지 표시)</span>
+<span class="row g6"><span class="dot" style="background: var(--hds-primary-normal)"></span>추천 지역</span>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

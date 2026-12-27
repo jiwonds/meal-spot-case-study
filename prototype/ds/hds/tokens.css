@@ -1,0 +1,182 @@
+/* 세라/HDS Design System v1.0 — generated from tokens.json */
+:root, [data-theme="light"] {
+  --hds-brand-50: #ebf0fa;
+  --hds-brand-100: #e0e8f7;
+  --hds-brand-200: #c0d0ef;
+  --hds-brand-300: #3366cc;
+  --hds-brand-400: #2e5cb8;
+  --hds-brand-500: #2952a3;
+  --hds-brand-600: #264d99;
+  --hds-brand-700: #1f3d7a;
+  --hds-brand-800: #172e5c;
+  --hds-brand-900: #122447;
+  --hds-gray-50: #f9fafc;
+  --hds-gray-100: #f2f4f5;
+  --hds-gray-200: #d7dde4;
+  --hds-gray-300: #c2c9d0;
+  --hds-gray-400: #a6adb4;
+  --hds-gray-500: #868c92;
+  --hds-gray-600: #5c6168;
+  --hds-gray-700: #3a4045;
+  --hds-gray-800: #242b36;
+  --hds-gray-900: #171c23;
+  --hds-orange-50: #fff7e6;
+  --hds-orange-100: #fff3d9;
+  --hds-orange-200: #ffe6b0;
+  --hds-orange-300: #ffae00;
+  --hds-orange-400: #e69d00;
+  --hds-orange-500: #cc8b00;
+  --hds-orange-600: #bf8300;
+  --hds-orange-700: #996800;
+  --hds-orange-800: #734e00;
+  --hds-orange-900: #593d00;
+  --hds-green-50: #ebfcf3;
+  --hds-green-100: #e0fbec;
+  --hds-green-200: #bff6d9;
+  --hds-green-300: #00b578;
+  --hds-green-400: #2dcb76;
+  --hds-green-500: #28b569;
+  --hds-green-600: #26aa62;
+  --hds-green-700: #1e884f;
+  --hds-green-800: #16663b;
+  --hds-green-900: #124f2e;
+  --hds-red-50: #ffeceb;
+  --hds-red-100: #ffe2e1;
+  --hds-red-200: #ff8680;
+  --hds-red-300: #ff3f35;
+  --hds-red-400: #e63930;
+  --hds-red-500: #cc322a;
+  --hds-red-600: #bf2f28;
+  --hds-red-700: #992620;
+  --hds-red-800: #731c18;
+  --hds-red-900: #591613;
+  --hds-blue-50: #e7f8ff;
+  --hds-blue-100: #daf4ff;
+  --hds-blue-200: #b3e8ff;
+  --hds-blue-300: #0ab5ff;
+  --hds-blue-400: #09a3e6;
+  --hds-blue-500: #0891cc;
+  --hds-blue-600: #0888bf;
+  --hds-blue-700: #066d99;
+  --hds-blue-800: #055173;
+  --hds-blue-900: #043f59;
+  --hds-shadow-50: rgba(3, 7, 19, 0.06);
+  --hds-shadow-100: rgba(3, 7, 19, 0.08);
+  --hds-shadow-200: rgba(3, 7, 19, 0.1);
+  --hds-shadow-300: rgba(3, 7, 19, 0.12);
+  --hds-bg-primary: var(--hds-gray-100);
+  --hds-bg-white: #ffffff;
+  --hds-bg-black: #000000;
+  --hds-fg-strong: var(--hds-gray-900);
+  --hds-fg-normal: var(--hds-gray-700);
+  --hds-fg-secondary: var(--hds-gray-600);
+  --hds-fg-alternative: var(--hds-gray-500);
+  --hds-fg-assistive: var(--hds-gray-300);
+  --hds-fg-disable: var(--hds-gray-200);
+  --hds-fill-primary: var(--hds-gray-100);
+  --hds-fill-alternative: var(--hds-gray-50);
+  --hds-fill-disable: var(--hds-gray-200);
+  --hds-line-strong: var(--hds-gray-300);
+  --hds-line-normal: var(--hds-gray-200);
+  --hds-line-alternative: var(--hds-gray-100);
+  --hds-primary-heavy: var(--hds-brand-800);
+  --hds-primary-strong: var(--hds-brand-600);
+  --hds-primary-normal: var(--hds-brand-300);
+  --hds-primary-alternative: var(--hds-brand-200);
+  --hds-primary-assistive: var(--hds-brand-100);
+  --hds-status-success: #00b578;
+  --hds-status-warning: var(--hds-orange-300);
+  --hds-status-alert: var(--hds-red-300);
+  --hds-status-inform: var(--hds-blue-300);
+  --hds-error-heavy: var(--hds-red-500);
+  --hds-error-strong: var(--hds-red-400);
+  --hds-error-normal: var(--hds-red-300);
+  --hds-error-alternative: var(--hds-red-200);
+  --hds-error-assistive: var(--hds-red-100);
+  --hds-mask-black: rgba(0, 0, 0, 0.35);
+  --hds-mask-white: rgba(255, 255, 255, 0.55);
+  --hds-overlay-modal: rgba(0, 0, 0, 0.55);
+  --hds-overlay-sheet: rgba(0, 0, 0, 0.4);
+  --hds-overlay-backdrop: rgba(0, 0, 0, 0.3);
+  --hds-layout-appbar: #ffffff;
+  --hds-layout-navbar: #ffffff;
+  --hds-shadow-sm: 0 0 4px 0 rgba(3, 7, 19, 0.06);
+  --hds-shadow-md: 0 0 2px 0 rgba(3, 7, 19, 0.06), 0 0 6px 0 rgba(3, 7, 19, 0.06);
+  --hds-shadow-lg: 0 0 10px 0 rgba(3, 7, 19, 0.1), 0 0 12px 0 rgba(3, 7, 19, 0.06);
+}
+:root {
+  --hds-space-0: 0;
+  --hds-space-3xs: 2px;
+  --hds-space-2xs: 4px;
+  --hds-space-xs: 8px;
+  --hds-space-sm: 12px;
+  --hds-space-md: 16px;
+  --hds-space-lg: 20px;
+  --hds-space-xl: 24px;
+  --hds-space-2xl: 32px;
+  --hds-space-3xl: 40px;
+  --hds-space-4xl: 48px;
+  --hds-space-5xl: 56px;
+  --hds-space-6xl: 64px;
+  --hds-radius-none: 0;
+  --hds-radius-3xs: 2px;
+  --hds-radius-2xs: 4px;
+  --hds-radius-xs: 8px;
+  --hds-radius-sm: 12px;
+  --hds-radius-md: 16px;
+  --hds-radius-lg: 24px;
+  --hds-radius-xl: 28px;
+  --hds-radius-2xl: 32px;
+  --hds-radius-full: 999rem;
+  --hds-fs-3xs: 10px;
+  --hds-fs-2xs: 11px;
+  --hds-fs-xs: 12px;
+  --hds-fs-sm: 14px;
+  --hds-fs-base: 16px;
+  --hds-fs-lg: 18px;
+  --hds-fs-xl: 20px;
+  --hds-fs-2xl: 22px;
+  --hds-fs-3xl: 24px;
+  --hds-fs-4xl: 36px;
+  --hds-fs-5xl: 48px;
+  --hds-fs-6xl: 60px;
+  --hds-fs-7xl: 72px;
+  --hds-fs-8xl: 96px;
+  --hds-fw-light: 300;
+  --hds-fw-regular: 400;
+  --hds-fw-medium: 500;
+  --hds-fw-semibold: 600;
+  --hds-fw-bold: 700;
+  --hds-lh-tight: 1.25;
+  --hds-lh-snug: 1.375;
+  --hds-lh-normal: 1.5;
+  --hds-lh-relaxed: 1.625;
+  --hds-ls-compressed: -0.05em;
+  --hds-ls-condensed: -0.025em;
+  --hds-ls-none: 0;
+  --hds-ls-relaxed: 0.025em;
+  --font-hds: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.hds-headline-m { font-family: var(--font-hds); font-size: 24px; font-weight: 600; line-height: 1.375; letter-spacing: -0.025em; }
+.hds-headline-s { font-family: var(--font-hds); font-size: 22px; font-weight: 600; line-height: 1.375; letter-spacing: -0.025em; }
+.hds-title-l { font-family: var(--font-hds); font-size: 20px; font-weight: 600; line-height: 1.375; }
+.hds-title-m { font-family: var(--font-hds); font-size: 18px; font-weight: 600; line-height: 1.375; }
+.hds-title-s { font-family: var(--font-hds); font-size: 16px; font-weight: 600; line-height: 1.375; }
+.hds-title-xs { font-family: var(--font-hds); font-size: 14px; font-weight: 600; line-height: 1.375; }
+.hds-body-l-b { font-family: var(--font-hds); font-size: 18px; font-weight: 600; line-height: 1.5; }
+.hds-body-l-m { font-family: var(--font-hds); font-size: 18px; font-weight: 500; line-height: 1.5; }
+.hds-body-l-r { font-family: var(--font-hds); font-size: 18px; font-weight: 400; line-height: 1.5; }
+.hds-body-m-b { font-family: var(--font-hds); font-size: 16px; font-weight: 600; line-height: 1.5; }
+.hds-body-m-m { font-family: var(--font-hds); font-size: 16px; font-weight: 500; line-height: 1.5; }
+.hds-body-m-r { font-family: var(--font-hds); font-size: 16px; font-weight: 400; line-height: 1.5; }
+.hds-body-s-b { font-family: var(--font-hds); font-size: 14px; font-weight: 600; line-height: 1.5; }
+.hds-body-s-m { font-family: var(--font-hds); font-size: 14px; font-weight: 500; line-height: 1.5; }
+.hds-body-s-r { font-family: var(--font-hds); font-size: 14px; font-weight: 400; line-height: 1.5; }
+.hds-label-l-b { font-family: var(--font-hds); font-size: 16px; font-weight: 600; line-height: 1.5; }
+.hds-label-l-m { font-family: var(--font-hds); font-size: 16px; font-weight: 500; line-height: 1.5; }
+.hds-label-m-b { font-family: var(--font-hds); font-size: 14px; font-weight: 600; line-height: 1.5; }
+.hds-label-m-m { font-family: var(--font-hds); font-size: 14px; font-weight: 500; line-height: 1.5; }
+.hds-label-s-b { font-family: var(--font-hds); font-size: 12px; font-weight: 600; line-height: 1.5; }
+.hds-label-s-m { font-family: var(--font-hds); font-size: 12px; font-weight: 500; line-height: 1.5; }
+.hds-caption-m { font-family: var(--font-hds); font-size: 12px; font-weight: 400; line-height: 1.5; }
+.hds-caption-s { font-family: var(--font-hds); font-size: 11px; font-weight: 400; line-height: 1.5; }

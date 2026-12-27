@@ -1,0 +1,130 @@
+<title>모임 식당 정하기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f4f4f8;--panel:#ffffff;--fg:#1a1c20;--fg2:#5d6168;--fg3:#91959b;--line:#e3e5ea;--accent:#ff4800;--accent-strong:#d93d00;--accent-tint:#fff1eb;--frame:#1a1c20}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121317;--panel:#1b1d22;--fg:#f1f2f4;--fg2:#b4b8bf;--fg3:#868b93;--line:#2c2f36;--accent:#ff6a2b;--accent-strong:#ff9a6e;--accent-tint:#3a1e12;--frame:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121317;--panel:#1b1d22;--fg:#f1f2f4;--fg2:#b4b8bf;--fg3:#868b93;--line:#2c2f36;--accent:#ff6a2b;--accent-strong:#ff9a6e;--accent-tint:#3a1e12;--frame:#000;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;font-size:14px}
+.wrap{display:flex;gap:40px;align-items:flex-start;justify-content:center;padding-block:32px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.stage{flex:none;display:flex;flex-direction:column;align-items:center;gap:14px;position:static;top:max(24px,env(safe-area-inset-top,0px))}
+.phone{width:399px;height:836px;background:var(--frame);border-radius:56px;padding:12px;box-shadow:0 24px 60px rgba(60,20,0,.18)}
+.phone iframe{display:block;width:375px;height:812px;border:0;border-radius:44px;background:#fff}
+.desk{display:none;width:min(960px,92vw);aspect-ratio:1440/900;background:var(--frame);border-radius:14px;padding:8px;overflow:hidden}
+.desk .vp{width:100%;height:100%;overflow:hidden;border-radius:8px;background:#fff;position:relative}
+.desk iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0}
+.web .phone{display:none}.web .desk{display:block}
+.bar{display:flex;gap:8px;align-items:center}
+.bar button{font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+.bar button:hover{border-color:var(--accent);color:var(--accent-strong)}
+.now{font-size:13px;color:var(--fg2);min-height:20px;text-align:center}
+.side{flex:0 1 340px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.side h1{margin:0;font-size:22px;line-height:1.35;text-wrap:balance}
+.side .lead{margin:6px 0 0;color:var(--fg2);line-height:1.6}
+.grp h2{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--fg3)}
+.grp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.grp a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:10px;color:var(--fg);text-decoration:none;line-height:1.4}
+.grp a .id{flex:none;width:54px;font-size:11px;color:var(--fg3);font-variant-numeric:tabular-nums}
+.grp a:hover{background:var(--accent-tint)}
+.grp a.on{background:var(--accent-tint);color:var(--accent-strong);font-weight:600}
+.grp a.on .id{color:var(--accent-strong)}
+.guide{width:399px;max-width:100%;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.guide .gh{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--fg3)}
+.guide .role{padding:3px 8px;border-radius:999px;background:var(--accent-tint);color:var(--accent-strong)}
+.guide .prog{flex:1;height:4px;border-radius:999px;background:var(--line);overflow:hidden}.guide .prog i{display:block;height:100%;background:var(--accent)}
+.guide h2{margin:0;font-size:17px;line-height:1.4}
+.guide p{margin:0;color:var(--fg2);line-height:1.55}
+.guide .tap{font-size:13px;color:var(--fg)}.guide .tap b{color:var(--accent-strong)}
+.guide .gb{display:flex;gap:8px;flex-wrap:wrap}
+.guide .gb button,.guide .start button{font:inherit;font-size:13px;font-weight:600;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+.guide .gb button.pri,.guide .start button{background:var(--accent);border-color:var(--accent);color:#fff}
+.guide .gb button:disabled{opacity:.4;cursor:default}
+.guide .gb .sp{flex:1}
+.guide .start{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.guide .start button{padding:12px;text-align:left;line-height:1.4}.guide .start button span{display:block;font-weight:400;font-size:12px;opacity:.9}
+.guide .start button.alt{background:var(--panel);color:var(--fg);border-color:var(--line)}
+@media (max-width:860px){.wrap{flex-direction:column;align-items:center;padding-top:16px}.stage{position:static}.side{flex:none;width:100%;max-width:440px}
+}
+</style>
+<div class="wrap" id="wrap">
+<div class="stage">
+<div class="guide" id="guide" aria-live="polite"></div>
+<div class="phone"><iframe id="ph" title="앱 화면" src="S00-home.dc.html"></iframe></div>
+<div class="desk"><div class="vp" id="vp"><iframe id="dk" title="웹 화면"></iframe></div></div>
+<div class="now" id="now"></div>
+<div class="bar"><button id="back" type="button">← 뒤로</button><button id="home" type="button">처음부터</button></div>
+</div>
+<nav class="side" aria-label="화면 목록">
+<div><h1>모임 식당 정하기 프로토타입</h1><p class="lead">처음이라면 화면 위의 "주최자 흐름"이나 "참여자 흐름"을 눌러 순서대로 따라가 보세요. 깜빡이는 버튼을 누르면 다음 단계로 넘어가요. 아래 목록에서는 모든 화면과 상태를 바로 열 수 있어요.</p></div>
+<div><h2 style="margin:0 0 4px;font-size:15px">모든 화면</h2><p class="lead" style="margin:0;font-size:13px">상태별 화면을 바로 열어요.</p></div>
+<div id="groups"></div>
+</nav>
+</div>
+<script src="interact.js"></script>
+<script>
+const S={"Main":"모임 만들기","N01-vote":"알림톡, 식당 고르기 요청","N01-zero":"알림톡, 조건 조정","N02-booked":"알림톡, 식당 확정","N03-changed":"알림톡, 모임 변경","N04-absent":"알림톡, 불참 발생","N05-result":"알림톡, 고르기 결과","S00-home":"서비스 첫 화면","S01-login":"주최자 로그인","S02-invite":"초대 링크 공유","S03-denied":"출발 위치, 위치 권한 꺼짐","S03-guest":"참여 정보 입력, 로그인 없이","S03-join":"참여 방법 선택","S03-loc-result":"출발 위치 검색 결과","S03-loc":"출발 위치 설정","S03-login":"참여 정보 입력, 로그인","S04-allergy":"조건 고르기, 고른 상태","S04-conditions":"조건 고르기","S05-login":"입력 현황, 참여자 (로그인)","S05-member":"입력 현황, 알림 받음","S05-noalert":"입력 현황, 알림 안 받음","S05-status":"입력 현황","S06-areas":"만날 지역","S06-when":"만날 지역, 날짜·시간·인원 바꾸기","S06-zero-guest":"식당 0곳, 참여자","S06-zero":"식당 0곳","S07-cuisine":"음식 종류 필터","S07-list":"식당 리스트","S07-map":"식당 지도 보기","S07-sort":"정렬 선택","S07-when":"날짜·시간·인원 바꾸기","S07-who":"빠지는 사람 고르기","S08-confirm":"알레르기 유의 식당 확인 창","S08-detail":"식당 상세","S08-guest":"식당 상세, 알레르기 유의","S09-booking":"예약 확인","S09-next":"예약 확인, 다음 식당","S09-full":"예약 안 됨","S10-absent-confirm":"불참 알리기 확인 창","S10-absent":"불참 선택","S10-cancel":"예약 취소 확인 창","S10-date":"날짜·시간 변경","S10-rebook":"취소하고 다시 예약","S10-summary":"모임 요약","S11-more":"식당 고르기, 더 보기","S11-vote":"식당 고르기","S12-voted":"고른 현황","S13-result":"투표 결과","S13-time":"투표 결과, 예약 시간","S13-time-full":"예약 시간, 약속 시간 마감","W06-areas":"웹 지역 리스트와 지도","W07-list":"웹 식당 리스트와 지도","W08-detail":"웹 식당 상세와 지도"};
+const G=[["주최자",["S00-home","Main","S01-login","S02-invite","S05-status","S06-areas","S06-when","S06-zero","S11-vote","S11-more","S12-voted","S13-result","S13-time","S13-time-full","S09-booking","S09-next","S09-full","S10-summary","S10-date","S10-rebook","S10-cancel","S10-absent","S10-absent-confirm"]],
+["참여자",["S03-join","S03-login","S03-guest","S03-loc","S03-loc-result","S03-denied","S04-conditions","S04-allergy","S05-login","S05-member","S05-noalert","S06-zero-guest","S08-guest"]],
+["식당 둘러보기",["S07-list","S07-map","S07-sort","S07-cuisine","S07-when","S07-who","S08-detail","S08-confirm"]],
+["알림톡",["N01-vote","N01-zero","N02-booked","N03-changed","N04-absent","N05-result"]],
+["웹",["W06-areas","W07-list","W08-detail"]]];
+const $=id=>document.getElementById(id), ph=$('ph'), dk=$('dk'), wrap=$('wrap');
+$('groups').innerHTML=G.map(([g,l])=>'<div class="grp"><h2>'+g+'</h2><ul>'+l.map(k=>'<li><a href="#'+k+'" data-k="'+k+'"><span class="id">'+k.replace(/-.*/,'')+'</span><span>'+S[k]+'</span></a></li>').join('')+'</ul></div>').join('');
+let cur='S00-home',hist=[],pend=null;
+const BACK={'Main':'S00-home','S01-login':'Main','S02-invite':'Main','S03-join':'S00-home','S03-login':'S03-join','S03-guest':'S03-join','S03-loc':'S03-login','S03-loc-result':'S03-loc','S03-denied':'S03-login','S04-conditions':'S03-login','S04-allergy':'S04-conditions','S05-status':'S02-invite','S07-list':'S06-areas','S07-map':'S07-list','S07-sort':'S07-list','S07-cuisine':'S07-list','S07-when':'S07-list','S07-who':'S07-when','S08-detail':'S07-list','S08-guest':'S07-list','S08-confirm':'S08-detail','S09-full':'S09-booking','S09-next':'S13-time-full','S09-booking':'S13-time','S13-time':'S13-result','S13-time-full':'S13-result','S10-date':'S10-summary','S10-rebook':'S10-date','S10-cancel':'S10-summary','S10-absent':'S10-summary','S06-when':'S06-areas','S11-vote':'S06-areas','S11-more':'S11-vote','S12-voted':'S11-vote'};
+function go(k,toast){pend=toast||null;if(k==='S06-areas'&&tour==='guest')k='S11-vote';if(k==='back'){hist.pop();const p=hist.pop()||BACK[cur]||'S00-home';show(p)}else show(k)}
+function mark(k){if(hist[hist.length-1]!==k)hist.push(k);if(hist.length>40)hist.shift();cur=k;document.querySelectorAll('.grp a').forEach(a=>a.classList.toggle('on',a.dataset.k===k));$('now').textContent=S[k]?k+' · '+S[k]:''}
+function show(k,push){if(!S[k])return;const web=k[0]==='W';wrap.classList.toggle('web',web);const f=web?dk:ph;const src=k+'.dc.html';if(!(f.contentWindow&&f.contentWindow.location.pathname.endsWith(src)))f.src=src;else{if(pend){try{showToast(f.contentDocument,pend)}catch(_){}pend=null}try{tourHook(f.contentDocument,k)}catch(_){}}if(web)fit();mark(k)}
+function fit(){const vp=$('vp');dk.style.transform='scale('+(vp.clientWidth/1440)+')'}
+function fitPhone(){const p=document.querySelector('.phone');const z=innerWidth<=860?Math.min(1,(innerWidth-32)/399):Math.min(1,(innerHeight-($('guide').offsetHeight+110))/836,(innerWidth-420)/399);p.style.zoom=Math.max(.3,z).toFixed(3)}
+fitPhone();addEventListener('resize',()=>{fit();fitPhone()});
+function hook(f){try{const d=f.contentDocument;try{attachInteract(d,go);if(pend){showToast(d,pend);pend=null}}catch(_){}try{tourHook(d,decodeURIComponent(f.contentWindow.location.pathname.split('/').pop()).replace('.dc.html',''))}catch(_){}const loc=f.contentWindow.location.pathname;const k=decodeURIComponent(loc.split('/').pop()).replace('.dc.html','');if(S[k]){if(k[0]==='W'?f===dk:f===ph){mark(k);try{history.replaceState(null,'','#'+k)}catch(e){}}}
+d.addEventListener('click',e=>{const sx=e.target.closest('[data-nav="sx"]');if(sx&&!sx.getAttribute('href')){e.preventDefault();go('back')}
+const a=e.target.closest('a[href]');if(a){const h=a.getAttribute('href');const m=h&&h.match(/^(W0\d-[a-z-]+)\.dc\.html/);if(m&&f===ph){e.preventDefault();show(m[1])}const n=h&&h.match(/^((?:S|N|Main)[^/]*)\.dc\.html/);if(n&&f===dk){e.preventDefault();show(n[1])}}},true)}catch(e){}}
+ph.addEventListener('load',()=>hook(ph));dk.addEventListener('load',()=>hook(dk));
+$('back').onclick=()=>go('back');
+$('home').onclick=()=>{hist=[];show('S00-home')};
+document.addEventListener('click',e=>{const a=e.target.closest('.grp a');if(a){e.preventDefault();show(a.dataset.k);try{history.replaceState(null,'','#'+a.dataset.k)}catch(_){}}});
+
+const TOURS={host:{name:'주최자 흐름',who:'주최자 지우',steps:[
+['S00-home','모임을 시작해요','주최자 지우가 서비스를 열어요.','모임 만들기'],
+['Main','모임 정보를 넣어요','날짜·시간, 인원, 내 출발 위치를 넣어요. 인원 −/+도 눌러 보세요.','다음'],
+['S04-conditions','내 조건을 골라요','꼭 지켜야 할 조건이 있으면 칩을 골라요. 없으면 건너뛰어도 돼요.','저장하기'],
+['S01-login','한 번만 로그인해요','로그인하지 않은 주최자에게만 나와요. 초대 링크를 만들려면 로그인이 필요해요.','카카오로 로그인'],
+['S02-invite','초대 링크를 보내요','단톡방에 링크 하나만 보내면 끝이에요.','카카오톡으로 공유'],
+['S05-status','입력 현황을 봐요','참여자들이 출발 위치와 조건을 넣는 동안 현황을 봐요. 내 입력은 위 카드에서 고쳐요.',''],
+['N01-vote','모두 입력하면 알림톡이 와요','5명이 모두 입력하면 추천 지역과 식당이 준비됐다고 알려요.','식당 고르기'],
+['S06-areas','만날 지역을 골라요','이동 시간이 짧은 3곳 중 1위가 미리 골라져 있어요. 다른 지역 카드를 누르면 바꿀 수 있어요.','식당 고르기'],
+['S11-vote','괜찮은 식당을 모두 골라요','카드를 눌러 고른 뒤 완료를 눌러요. 식당 정보는 카드 아래 줄에서 봐요.','고르기 완료'],
+['S12-voted','고른 현황을 봐요','내가 고른 뒤에 다른 사람이 고른 결과가 보여요.',''],
+['N05-result','마감되면 결과가 와요','24시간 뒤 마감되면 주최자에게 결과 알림톡이 와요.','결과 보기'],
+['S13-result','가장 많이 고른 식당을 확인해요','1위 식당이 미리 선택돼 있어요. 다른 식당을 눌러 바꿀 수도 있어요.','예약하기'],
+['S13-time','예약 시간을 골라요','누른 순간의 예약 상황을 보여 줘요. 약속 시간 19:00이 미리 골라져 있어요.','19:00으로 예약하기'],
+['S09-booking','예약 내용을 확인해요','식당, 날짜·시간, 인원이 그대로 채워져 있어요.','예약하기'],
+['S10-summary','예약 완료','모임 요약에서 길찾기, 캘린더 추가, 날짜 변경, 예약 취소를 할 수 있어요.','']]},
+guest:{name:'참여자 흐름',who:'참여자 서연',steps:[
+['S03-join','초대 링크를 열어요','단톡방에 온 링크를 열면 이 화면이 나와요.','카카오로 로그인하고 계속하기'],
+['S03-login','출발 위치를 넣어요','이름은 로그인 정보로 채워져요. 출발 위치만 넣으면 돼요.','다음'],
+['S04-conditions','꼭 지켜야 할 조건을 골라요','알레르기, 주차, 분위기, 예산 중 해당하는 것만 골라요.','저장하기'],
+['S05-login','입력 끝','모두 입력하면 카카오톡으로 알려 줘요. 이 화면은 닫아도 돼요.',''],
+['N01-vote','알림톡이 와요','추천 식당이 준비되면 알림톡이 와요. 지역은 주최자가 정해요.','식당 고르기'],
+['S11-vote','괜찮은 식당을 모두 골라요','카드를 눌러 고른 뒤 완료를 눌러요. 안 고르면 "다 괜찮아요"로 셈해요.','고르기 완료'],
+['S12-voted','고른 현황을 봐요','다른 사람이 고른 결과가 보여요. 마감 전에는 다시 고를 수 있어요.',''],
+['N02-booked','식당이 확정됐어요','주최자가 예약하면 모두에게 확정 알림톡이 와요.','']]}};
+let tour=null,ti=0;
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function renderGuide(){setTimeout(()=>{try{fitPhone()}catch(_){}},0);const g=$('guide');if(!tour){g.innerHTML='<div class="gh">처음 보시나요?</div><div class="start"><button type="button" data-t="host">주최자 흐름<span>모임을 만들고 예약까지 (15단계)</span></button><button type="button" class="alt" data-t="guest">참여자 흐름<span>초대 링크로 들어와 고르기까지 (8단계)</span></button></div>';return}
+const T=TOURS[tour],st=T.steps[ti],n=T.steps.length;
+g.innerHTML='<div class="gh"><span class="role">'+esc(T.who)+'</span><span>'+(ti+1)+' / '+n+'</span><span class="prog"><i style="width:'+((ti+1)/n*100)+'%"></i></span></div><h2>'+esc(st[1])+'</h2><p>'+esc(st[2])+'</p>'+(st[3]?'<div class="tap">누를 곳: <b>'+esc(st[3])+'</b> (화면에서 깜빡여요)</div>':'')+'<div class="gb"><button type="button" id="tp"'+(ti?'':' disabled')+'>이전</button><button type="button" class="pri" id="tn">'+(ti<n-1?'다음':'끝내기')+'</button><span class="sp"></span><button type="button" id="tx">'+(tour==='host'?'참여자 흐름 보기':'주최자 흐름 보기')+'</button></div>'}
+function startTour(t){tour=t;ti=0;hist=[];renderGuide();show(TOURS[t].steps[0][0])}
+function tourGo(i){const T=TOURS[tour];if(i>=T.steps.length){tour=null;renderGuide();return}ti=Math.max(0,i);renderGuide();show(T.steps[ti][0])}
+$('guide').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t)startTour(b.dataset.t);else if(b.id==='tp')tourGo(ti-1);else if(b.id==='tn')tourGo(ti+1);else if(b.id==='tx')startTour(tour==='host'?'guest':'host')});
+function tourHook(d,k,n){if(!tour)return;n=n||0;const T=TOURS[tour];if(!n&&T.steps[ti+1]&&T.steps[ti+1][0]===k){ti++;renderGuide()}const st=T.steps[ti];if(!st||st[0]!==k||!st[3])return;
+if(!d.getElementById('tour-css')){const st2=d.createElement('style');st2.id='tour-css';st2.textContent='@keyframes tourp{0%,100%{box-shadow:0 0 0 0 rgba(255,72,0,.55)}50%{box-shadow:0 0 0 6px rgba(255,72,0,0)}}.tour-hi{animation:tourp 1.4s ease-in-out infinite;outline:2px solid #ff4800;outline-offset:2px}';d.head.appendChild(st2)}
+const els=[...d.querySelectorAll('a,button,.kt-btn')].filter(x=>x.textContent.replace(/\s+/g,' ').trim()===st[3]||x.textContent.replace(/\s+/g,' ').trim().endsWith(st[3]));const el=els[els.length-1];if(!el){if(n<10)setTimeout(()=>tourHook(d,k,n+1),150);return}if(el.classList.contains('tour-hi'))return;el.classList.add('tour-hi');try{const w=d.defaultView,r=el.getBoundingClientRect();if(r.bottom>w.innerHeight-20||r.top<0)w.scrollTo(0,Math.max(0,r.top+w.scrollY-w.innerHeight/2))}catch(_){}
+el.addEventListener('click',ev=>{if(!tour)return;ev.preventDefault();ev.stopPropagation();tourGo(ti+1)},true)}
+renderGuide();
+function fromHash(){const k=location.hash.slice(1);show(S[k]?k:'S00-home')}
+addEventListener('hashchange',fromHash);fromHash();
+</script>
