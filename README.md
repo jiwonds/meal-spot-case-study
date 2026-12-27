@@ -7,7 +7,7 @@
 | 기간 | 2026.11.24 – 12.01 |
 | 역할 | 문제 정의, 흐름 설계, UI 디자인, 프로토타입 (1인) |
 | 도구 | Figma, Claude Code, ChatGPT |
-| 결과물 | [발표 덱 PDF](deck/meal-spot-deck.pdf) 11장, 프로토타입 화면 51개 |
+| 결과물 | [프로토타입](https://jiwonds.github.io/meal-spot-case-study/prototype/) 화면 51개, [발표 덱 PDF](deck/meal-spot-deck.pdf) 11장 |
 
 <p>
   <img src="images/S04-allergy.png" width="19%" alt="조건 고르기 화면">
@@ -16,6 +16,8 @@
   <img src="images/S12-voted.png" width="19%" alt="식당 고르기 완료 화면">
   <img src="images/S13-result.png" width="19%" alt="투표 결과 화면">
 </p>
+
+프로토타입은 [여기](https://jiwonds.github.io/meal-spot-case-study/prototype/)에서 바로 눌러 볼 수 있습니다. 화면 위의 "주최자 흐름"이나 "참여자 흐름"을 누르면 순서대로 따라갈 수 있습니다.
 
 ## 과제
 
@@ -84,5 +86,6 @@
 
 ## 파일
 
+- `prototype/`: 프로토타입. 시작 파일은 `index.html`입니다. 글꼴은 Pretendard(SIL Open Font License)입니다
 - `deck/meal-spot-deck.pdf`: 발표 덱 11장
 - `images/`: 주요 화면 캡처 5장
